@@ -171,7 +171,7 @@ public class CertificateAdditionalTests
                 .Replace("-----BEGIN CERTIFICATE-----", "")
                 .Replace("-----END CERTIFICATE-----", "")
                 .Trim();
-            X509Certificate2 restored = new X509Certificate2(Convert.FromBase64String(base64));
+            X509Certificate2 restored = X509CertificateLoader.LoadCertificate(Convert.FromBase64String(base64));
             Assert.AreEqual(cert.Thumbprint, restored.Thumbprint);
         }
         finally
@@ -191,7 +191,7 @@ public class CertificateAdditionalTests
             Certificate.Export(path, cert, password);
 
             Assert.IsTrue(File.Exists(path));
-            X509Certificate2 loaded = new X509Certificate2(path, password);
+            X509Certificate2 loaded = X509CertificateLoader.LoadPkcs12FromFile(path, password);
             Assert.AreEqual(cert.Subject, loaded.Subject);
             Assert.AreEqual(cert.Thumbprint, loaded.Thumbprint);
         }

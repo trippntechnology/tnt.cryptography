@@ -62,14 +62,11 @@ public class CipherKey(string encodedValue = "")
     {
         HashAlgorithmName hashAlgorithm = hashAlgorithmName ?? HashAlgorithmName.SHA1;
 
-        // First, create a password, from which the key will be derived. This password will be generated from the 
-        // specified passphrase and salt value. The password will be created using the specified hash algorithm. 
-        // Password creation can be done in several iterations.
-        Rfc2898DeriveBytes passwordBytes = new Rfc2898DeriveBytes(password, saltSize, iterations, hashAlgorithm);
+        // Create salt if saltSize was specified
+        byte[] salt = saltSize > 0 ? RandomNumberGenerator.GetBytes(saltSize) : [];
 
-        // Use the password to generate pseudo-random bytes for the encryption key. Specify the size of the key 
-        // in bytes (instead of bits).
-        return passwordBytes.GetBytes((int)keySize / 8);
+        // Derive the key using PBKDF2
+        return Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, hashAlgorithm, (int)keySize / 8);
     }
 
     /// <summary>

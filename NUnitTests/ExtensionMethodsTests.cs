@@ -70,7 +70,7 @@ public class ExtensionMethodsTests
         string base64 = cert.ToBase64();
         // Strip line breaks and decode — should reconstruct the same cert bytes
         byte[] decoded = Convert.FromBase64String(base64.Replace(Environment.NewLine, "").Replace("\n", ""));
-        X509Certificate2 restored = new X509Certificate2(decoded);
+        X509Certificate2 restored = X509CertificateLoader.LoadCertificate(decoded);
 
         Assert.AreEqual(cert.Thumbprint, restored.Thumbprint);
     }
@@ -220,7 +220,7 @@ public class ExtensionMethodsTests
         certGen.SetSignatureAlgorithm("SHA256WITHRSA");
         configure(certGen);
         Org.BouncyCastle.X509.X509Certificate bcCert = certGen.Generate(keyPair.Private);
-        return new X509Certificate2(bcCert.GetEncoded());
+        return X509CertificateLoader.LoadCertificate(bcCert.GetEncoded());
     }
 
     [Test]

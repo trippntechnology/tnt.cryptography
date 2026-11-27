@@ -121,7 +121,7 @@ public static class Certificate
     RSAParameters rsaParams = DotNetUtilities.ToRSAParameters((RsaPrivateCrtKeyParameters)keyPair.Private);
     RSA rsa = RSA.Create();
     rsa.ImportParameters(rsaParams);
-    X509Certificate2 certificate = new X509Certificate2(bcCert.GetEncoded()).CopyWithPrivateKey(rsa);
+    X509Certificate2 certificate = X509CertificateLoader.LoadCertificate(bcCert.GetEncoded()).CopyWithPrivateKey(rsa);
 
     return certificate;
   }
@@ -182,7 +182,7 @@ public static class Certificate
 
     Org.BouncyCastle.X509.X509Certificate bcCert = certGen.Generate(keyParameter);
 
-    return new X509Certificate2(bcCert.GetEncoded());
+    return X509CertificateLoader.LoadCertificate(bcCert.GetEncoded());
   }
 
   /// <summary>
@@ -224,7 +224,7 @@ public static class Certificate
 
     Org.BouncyCastle.X509.X509Certificate bcNewCert = certGen.Generate(signingKey ?? keyPair.Private);
 
-    X509Certificate2 dotNetCert = new X509Certificate2(bcNewCert.GetEncoded()).CopyWithPrivateKey(certificate.GetRSAPrivateKey());
+    X509Certificate2 dotNetCert = X509CertificateLoader.LoadCertificate(bcNewCert.GetEncoded()).CopyWithPrivateKey(certificate.GetRSAPrivateKey());
 
     return dotNetCert;
   }
